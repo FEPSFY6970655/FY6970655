@@ -300,6 +300,7 @@
           method: 'GET',
           headers: {
             'Accept': 'application/vnd.github.v3+json',
+          }
       });
      if(!response.ok) {
        throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
