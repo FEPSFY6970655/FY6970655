@@ -284,8 +284,8 @@
   <div id="last-updated">Loading last update time...</div>
 
   <!--Verify Button-->
-  <button onclick="verifyLastUpdatedTime()" stlye="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modifed Time
+  <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+    Verify Last Modified Time
   </button>
 
   <script>
@@ -293,7 +293,7 @@
       const username = 'FEPSFY6970655';
       const repo = 'FY6970655';
 
-      const url = 'https://api.github.com/repos/${username}/${repo}/commits';
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
 
    try {
         const response = await fetch(url, {
@@ -302,10 +302,10 @@
             'Accept': 'application/vnd.github.v3+json',
       });
      if(!response.ok) {
-       throw new Error('Error fetching data: ${response.status} - ${response.statusText}');
+       throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
      }
 
-     const commits - awaits response.json();
+     const commits = await response.json();
      if (commits && commits.length > 0) {
        const lastCommitDate = new Date(commits[0].commit.committer.date);
                // Displaying the time on load
